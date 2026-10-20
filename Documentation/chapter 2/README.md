@@ -1,6 +1,6 @@
 # Chapter 2: Information Gathering — Banan Project
 
-This repository contains the documentation for Chapter 2 (Information Gathering) of the Banan project. Banan is a platform designed to facilitate communication between healthcare providers and Deaf or Hard-of-Hearing (DHH) patients using Saudi Sign Language (SSL) avatars, Speech-to-Text, and AI responses.
+This directory houses the research, literature review, and user requirements for **Banan** — a healthcare communication platform connecting medical staff with Deaf and Hard-of-Hearing (DHH) patients using Saudi Sign Language (SSL) avatars and Speech-to-Text translation.
 
 ---
 
@@ -29,10 +29,10 @@ Chapter 2 establishes the empirical and theoretical foundations of the Banan pro
 
 | Member | Assigned Sections | Key Contributions | Dedicated File |
 | :--- | :--- | :--- | :--- |
-| **Dana** | • 2.1.1 Literature Review<br>• 2.1.2 Related Apps (Kara & Eshara) | • Authored complete literature review (Sections A–E: barriers, translation models, AI replies, tech stack).<br>• Conducted detailed analysis of Kara & Eshara. | [Dana - 01_LiteratureReview_and_Apps34.md](01_LiteratureReview_and_Apps34.md) |
-| **Latifah** | • 2.1.2 Related Apps (Ava & Hand Talk)<br>• Table 3: Comparison Matrix | • Conducted detailed analysis of Ava & Hand Talk.<br>• Compiled Table 3 (10-feature comparative matrix). | [Latifah - 02_Apps12_and_ComparisonTable.md](02_Apps12_and_ComparisonTable.md) |
-| **Ruba** | • 2.1.3 Questionnaire | • Analyzed demographics, communication barriers, independence needs, and qualitative survey data from 123 respondents. | [Ruba - 03_Questionnaire.md](03_Questionnaire.md) |
-| **Deema** | • 2.2 Conclusion & Outcomes | • Synthesized research findings into actionable system requirements and defined Banan's functional scope boundaries. | [Deema - 04_Conclusion_and_Outcomes.md](04_Conclusion_and_Outcomes.md) |
+| **Dana** | • 2.1.1 Literature Review<br>• 2.1.2 Related Apps (Kara & Eshara) | • Authored complete literature review (Sections A–E: barriers, translation models, AI replies, tech stack).<br>• Conducted detailed analysis of Kara & Eshara. | [01_LiteratureReview_and_Apps34-Dana.md](01_LiteratureReview_and_Apps34-Dana.md) |
+| **Latifah** | • 2.1.2 Related Apps (Ava & Hand Talk)<br>• Table 3: Comparison Matrix | • Conducted detailed analysis of Ava & Hand Talk.<br>• Compiled Table 3 (10-feature comparative matrix). | [02_Apps12_and_ComparisonTable-Latifah.md](02_Apps12_and_ComparisonTable-Latifah.md) |
+| **Ruba** | • 2.1.3 Questionnaire | • Analyzed demographics, communication barriers, independence needs, and qualitative survey data from 123 respondents. | [03_Questionnaire-Ruba.md](03_Questionnaire-Ruba.md) |
+| **Deema** | • 2.2 Conclusion & Outcomes | • Synthesized research findings into actionable system requirements and defined Banan's functional scope boundaries. | [04_Conclusion_and_Outcomes-Deema.md](04_Conclusion_and_Outcomes-Deema.md) |
 
 ---
 
@@ -40,10 +40,10 @@ Chapter 2 establishes the empirical and theoretical foundations of the Banan pro
 
 * 📁 **Chapter2_Information_Gathering/**
   * 📄 [README.md](README.md) — *Project overview & team documentation*
-  * 📄 [Dana - 01_LiteratureReview_and_Apps34.md](01_LiteratureReview_and_Apps34.md) — *(Lit Review + Kara & Eshara)*
-  * 📄 [Latifah - 02_Apps12_and_ComparisonTable.md](02_Apps12_and_ComparisonTable.md) — *(Ava & Hand Talk + Matrix)*
-  * 📄 [Ruba - 03_Questionnaire.md](03_Questionnaire.md) — *(Survey & Data Analysis)*
-  * 📄 [Deema - 04_Conclusion_and_Outcomes.md](04_Conclusion_and_Outcomes.md) — *(Requirements & Outcomes)*
+  * 📄 [01_LiteratureReview_and_Apps34-Dana.md](01_LiteratureReview_and_Apps34-Dana.md) — *(Lit Review + Kara & Eshara)*
+  * 📄 [02_Apps12_and_ComparisonTable-Latifah.md](02_Apps12_and_ComparisonTable-Latifah.md) — *(Ava & Hand Talk + Matrix)*
+  * 📄 [03_Questionnaire-Ruba.md](03_Questionnaire-Ruba.md) — *(Survey & Data Analysis)*
+  * 📄 [04_Conclusion_and_Outcomes-Deema.md](04_Conclusion_and_Outcomes-Deema.md) — *(Requirements & Outcomes)*
   * 📁 **assets/**
     * 🖼️ [ava_ui.png](assets/ava_ui.png) — *Ava Application UI*
     * 🖼️ [hand_talk_ui.png](assets/hand_talk_ui.png) — *Hand Talk Application UI*
@@ -54,17 +54,17 @@ Chapter 2 establishes the empirical and theoretical foundations of the Banan pro
 
 ## 📝 File Details & Summary
 
-### 📄 [Dana - 01_LiteratureReview_and_Apps34.md](01_LiteratureReview_and_Apps34.md)
+### 📄 [01_LiteratureReview_and_Apps34-Dana.md](01_LiteratureReview_and_Apps34-Dana.md)
 * **Author:** Dana
 * **Section 2.1.1 (Literature Review):** Covers DHH healthcare barriers, sign language machine translation, AI smart replies, and Banan's core tech stack (*SSL Library, DeepMotion Animate 3D, Mixamo, OpenAI/Gemini APIs, Google Cloud STT*).
 * **Section 2.1.2 (Applications 3 & 4):** Comprehensive analysis of **Kara** (AI avatar translation) and **Eshara** (Saudi VRS).
 
-### 📄 [Latifah - 02_Apps12_and_ComparisonTable.md](02_Apps12_and_ComparisonTable.md)
+### 📄 [02_Apps12_and_ComparisonTable-Latifah.md](02_Apps12_and_ComparisonTable-Latifah.md)
 * **Author:** Latifah
 * **Section 2.1.2 (Applications 1 & 2):** Comprehensive evaluation of **Ava** (STT transcription) and **Hand Talk** (3D sign avatar).
 * **Table 3 (Comparison Matrix):** A 10-feature matrix benchmarking Banan against competitors across criteria such as Arabic/SSL support, STT, avatar animation quality, bidirectional communication, and AI suggestions.
 
-### 📄 [Ruba - 03_Questionnaire.md](03_Questionnaire.md)
+### 📄 [03_Questionnaire-Ruba.md](03_Questionnaire-Ruba.md)
 * **Author:** Ruba
 * **Section 2.1.3 (Questionnaire):** Empirical analysis of 123 DHH respondents. Key highlights:
   * **Hospitals** ranked #1 location for communication difficulty (**68.3%**).
@@ -72,7 +72,7 @@ Chapter 2 establishes the empirical and theoretical foundations of the Banan pro
   * Reliance on third-party interpreters reported by **82.2%**.
   * **89.5%** receptivity rate toward virtual sign avatars.
 
-### 📄 [Deema - 04_Conclusion_and_Outcomes.md](04_Conclusion_and_Outcomes.md)
+### 📄 [04_Conclusion_and_Outcomes-Deema.md](04_Conclusion_and_Outcomes-Deema.md)
 * **Author:** Deema
 * **Section 2.2 (Conclusion & Outcomes):** Maps all empirical research findings directly to system scope, justifying the SSL rule-based NLP pipeline, dictionary requirements, quick-phrase cards, AI response suggestions, and UI design decisions.
 
