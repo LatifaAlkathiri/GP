@@ -27,7 +27,7 @@ SSL. We therefore chose the rule-based approach and added the requirement that e
 the dictionary comes from a recorded and verified source, with SSHI [10] as the main source,
 and is reviewed before it is used.
 
-Finally, studies [48] -[50] showed that suggested replies reduce the effort of writing a message,
+Finally, studies [48] [50]showed that suggested replies reduce the effort of writing a message,
 and that users prefer to stay in control of what is sent [50]. This led to the requirement that the
 AI-suggested response is placed in the message field, where the Deaf user can edit or ignore it
 before sending.
