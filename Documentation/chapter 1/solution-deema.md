@@ -75,8 +75,7 @@ only for unmatched content.
 
 Communication from the Deaf User to the healthcare staff
 
-The Deaf or hard-of-hearing user can respond using predefined quick-phrase cards, by typing an
-Arabic message, or by using the AI-suggested response. Each time the healthcare staff sends a
+The Deaf or hard-of-hearing user can respond using predefined Arabic quick-phrase cards, namely "نعم"، "لا"، "أعد من فضلك"، "لم أفهم"، "أشعر بالألم" and "شكراً", by typing an Arabic message, or by using the AI-suggested response. Each time the healthcare staff sends a
 message, AI assistance analyzes the messages from both sides of the current conversation to
 suggest a context-relevant Arabic response, displayed above the input field. When the user
 selects it, it is placed in the input field, where the user can review and edit it before sending, or
