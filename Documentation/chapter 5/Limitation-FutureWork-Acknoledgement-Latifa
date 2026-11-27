@@ -1,0 +1,44 @@
+5.3	Limitations and Future Work 
+5.3.1	Limitations
+•	No full grammatical translation: Banan does not translate Arabic into SSL with full grammar. Messages that match a phrase in our dictionary will appear in the correct SSL order, but other messages will be reordered using simple rules, so the order may not always be correct.
+•	No facial expressions: Banan's avatar has no facial expressions, which are part of SSL grammar for questions and negation.
+•	Fingerspelling for missing words: If the word is not in our dictionary, like medication names, the system fingerspells it letter by letter, which takes time and can be hard to follow.
+•	Animation accuracy: DeepMotion may not capture hand and finger movements well. So the animations may need manual correction in Blender.
+•	Speech-to-text errors: The speech-to-text may make mistakes, especially with medical terms, so the healthcare staff will review the text before sending.
+•	AI-suggested responses: The AI-suggested response may not always fit the conversation, so the Deaf user will review it before sending.
+•	Internet and external services: The application will need an internet connection and will depend on external services that may stop working or reach their free usage limit.
+•	iOS only: The application works only on iOS devices.
+•	Routine use only: Banan is planned for routine conversations in hospitals, so it cannot replace professional interpreters in complex, emergency, or sensitive cases.
+•	No sign recognition: Banan does not recognize the Deaf user's signs through the camera.
+
+
+
+5.3.2	Future Work
+In the future, we would like to improve Banan through the following:
+•	Facial expressions: Add facial expressions to the avatar, starting with question and negation expressions, and then have them reviewed by SSL experts.
+•	Larger dictionary: Add more medical signs to the dictionary, starting with the words that are fingerspelled the most.
+•	Sign recognition: Add sign recognition through the camera so the Deaf user can reply directly in SSL.
+•	Android and offline mode: Release Banan on Android, with an offline mode for the most common hospital phrases.
+
+5.4	Plan for IS499
+In IS 499, we plan to build and test Banan based on the analysis and design presented in this report. Our plan includes the following:
+
+•	Building the sign dictionary: Create the SSL animations using DeepMotion, correct them in Blender, and link each one to its dictionary entry, starting with the most common hospital phrases. Each animation will be reviewed by a Saudi Sign Language expert before it is marked as validated.
+•	Developing the application: Build the iOS application using Flutter, including the Deaf mode, the Staff mode, quick-phrase cards, and account management.
+•	Developing the server: Build the FastAPI server with the translation engine, and connect it to Firebase, Google Speech-to-Text, and the AI service.
+•	Testing: Run unit testing and integration testing, and execute the test plan with the outcome of each test case recorded. We will also conduct user acceptance testing with Deaf users and healthcare staff.
+•	Deployment: Prepare an installable build of the application that runs outside the development machine.
+
+
+
+ 
+5.5	Acknowledgments
+First, we thank Allah for giving us the strength, patience, and guidance to complete this stage of our graduation project.
+
+We would like to express our sincere gratitude to King Saud University and the College of Computer and Information Sciences, Department of Information Systems, for providing us with the knowledge and environment that helped us work on this project.
+
+We are deeply grateful to our supervisor, Dr. Rana Abaalkhail, for her continuous support, valuable feedback, and guidance throughout every stage of the project. Her advice helped us shape Banan and improve our work.
+
+We would also like to thank the sign language interpreter who shared our questionnaire with the Deaf community and translated its questions, which helped us reach our target users. Special thanks go to all the participants who took the time to answer our questionnaire and share their experiences with us.
+
+Finally, we thank our families and friends for their encouragement and support throughout this journey.
