@@ -31,6 +31,7 @@
    •   [FR-2.10] The Deaf or hard-of-hearing user and the healthcare staff shall be able to
        switch manually between Deaf mode and Staff mode during the conversation.
    •   [FR-2.11] The Deaf or hard-of-hearing user shall be able to end a conversation.
+   •	[FR-2.12] If the Deaf or hard-of-hearing user opens the application while a conversation is still active, the system shall return the user to that conversation in Deaf mode.[
 
 
 
