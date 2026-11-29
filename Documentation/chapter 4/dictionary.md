@@ -1,0 +1,1 @@
+A data dictionary defines and describes the elements of a dataset, including its structure, content and definitions, so that the data can be understood and used later [58]. Table 24 describes the entities of Banan, Table 25 describes the relationships between them, and Table 26 describes the attributes of each entity.
