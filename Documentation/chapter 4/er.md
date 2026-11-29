@@ -1,0 +1,7 @@
+An Entity–Relationship Diagram (ER Diagram) is a visual representation used in database design to illustrate a system's entities, their attributes, and the relationships between them [56]. Figure 29 presents the ER diagram of Banan "بَنان". It includes six entities: DeafUser, Conversation, Message, AISuggestion, QuickPhrase, and SignEntry.
+
+The diagram shows that a Deaf user starts a conversation, and each conversation contains the messages exchanged between the Deaf user and the healthcare staff. Each conversation also has the latest AI-suggested response. A Deaf user can have only one active conversation at a time, because the conversation and its data are deleted when it ends.
+
+A message can be sent from a quick phrase, because a quick-phrase card is sent with one tap without any change. However, AISuggestion is not related to Message, because only the latest AI-suggested response is kept, and it is replaced after each new healthcare staff message. In addition, the user can edit the suggested response before sending it. The input type of the message shows whether it came from an AI suggestion. SignEntry is not related to any other entity, because it is reference data that the system reads during translation, and the translation is not stored.
+
+The (min, max) pair next to each entity shows the minimum and maximum number of times an instance of that entity can participate in a relationship.
