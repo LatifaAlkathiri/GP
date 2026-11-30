@@ -1,0 +1,119 @@
+Banan "بَنان" is a mobile application designed for hospitals. It supports two-way communication between healthcare staff and Deaf or hard-of-hearing users. The application requires users to create an account so that only the account owner can access the conversation messages, which may contain medical information, and so that the paid AI services are protected from unauthorized use. Each communication problem identified in this proposal is addressed by a specific part of the proposed solution, as shown in Table 1.
+
+**Table 1: Problems and Proposed Solutions**
+
+| Problem | Proposed Solution |
+|---|---|
+| Communication can be difficult when sign-language support is not immediately available or when healthcare staff are not familiar with Saudi Sign Language (SSL) [4][9]. | The healthcare staff can type or speak an Arabic message, and the application presents the corresponding SSL content through avatar animations without requiring the healthcare staff to be fluent in sign language. |
+| Spoken Arabic cannot be accessed by Deaf users, while written Arabic alone may not meet the communication needs of users who rely mainly on SSL. | Banan uses a dedicated SSL dictionary that links healthcare-specific Arabic words and phrases to their corresponding avatar animations. Fingerspelling is used when a word or phrase is not available in the dictionary. |
+| The Deaf user needs an accessible way to respond directly to the healthcare staff. | The user can respond through predefined quick-phrase cards, typed Arabic text, or an AI-generated response suggestion. The final response can be displayed as Arabic text to the healthcare staff. |
+| Errors in speech recognition or in the AI-suggested response may affect the communicated message. | The healthcare staff can review and edit the Speech-to-Text output before sending it. The Deaf user can review and edit a typed message or the AI-suggested response before sending it. Quick-phrase cards are sent directly with one tap, since they contain short, fixed phrases. |
+
+### Communication from the Healthcare Staff to the Deaf User
+
+The healthcare staff can enter an Arabic message by either typing it or speaking into the microphone. When the healthcare staff speaks, the application converts the spoken Arabic into text using a Speech-to-Text component. The healthcare staff can then review and edit the generated text before sending it. If the healthcare staff types the message, the text proceeds directly to text processing after it is sent.
+
+The Arabic text is then processed by the system through text normalization. If the full message is stored as a phrase, its animation is retrieved directly. Otherwise, the text is tokenized or segmented, and the words are reordered using simple SSL word-order rules, as explained in the Saudi Sign Language Dictionary section. Then, each word or phrase is searched for in Banan's Saudi Sign Language Dictionary.
+
+When a matching word or phrase is found, the application retrieves its corresponding avatar animation. The matched animations are then played sequentially to present the complete message to the Deaf user.
+
+If a word or phrase is not available in the dictionary, the system uses fingerspelling animations by displaying the corresponding sign for each Arabic letter in sequence. Fingerspelling is used only for unmatched content.
+
+### Communication from the Deaf User to the Healthcare Staff
+
+The Deaf or hard-of-hearing user can respond using predefined Arabic quick-phrase cards, namely "نعم"، "لا"، "أعد من فضلك"، "لم أفهم"، "أشعر بألم" and "شكراً", by typing an Arabic message, or by using the AI-suggested response. Each time the healthcare staff sends a message, AI assistance analyzes the messages from both sides of the current conversation to suggest a context-relevant Arabic response, displayed above the input field. When the user selects it, it is placed in the input field, where the user can review and edit it before sending, or the user can ignore it. Quick-phrase cards are sent to the healthcare staff immediately when tapped, without a review step.
+
+### Switching Between Deaf Mode and Staff Mode
+
+Banan runs on the Deaf user's phone, which is shared with the healthcare staff during the conversation. The conversation screen has two modes. Deaf mode shows the avatar, the Arabic text of the staff's message, the quick-phrase cards and the AI-suggested response. Staff mode shows the Deaf user's messages as Arabic text and the input field with the microphone button. Every conversation starts in Deaf mode. After that, each user taps their mode button when the phone is handed to them. When the Deaf user opens Deaf mode after a new healthcare staff message, the avatar animation of that message plays automatically. Each message is saved with the sender type of the mode in which it was sent.
+
+The communication process is:
+
+**Healthcare Staff → Deaf User**
+
+- Spoken Arabic → Speech-to-Text → Healthcare staff review and edit Arabic text.
+- Typed Arabic → Arabic text.
+- Arabic text → Text processing → Full message stored as phrase → Corresponding avatar animation.
+- Full message not stored → Word reordering into SSL order (SVO) → Supported words or phrases → Banan’s Saudi Sign Language Dictionary.
+- No matching word or phrase → Fingerspelling animations for the unmatched content.
+- Sequential playback of the avatar animations and any required fingerspelling animations.
+
+**Deaf User → Healthcare Staff**
+
+- Quick-phrase card → Sent directly → Arabic text display.
+- Typed Arabic text or selected AI-suggested response → User review and editing → Send → Arabic text display.
+
+### Where AI Is Used
+
+Banan is planned to use AI in the following components:
+
+1. Speech-to-Text: converts the healthcare staff’s spoken Arabic into editable text. Google Cloud Speech-to-Text is the planned service [13].
+2. AI-generated response suggestion: suggests one context-relevant Arabic response based on all messages of the current conversation. Google Gemini is the planned service [14], and OpenAI API is the alternative [15].
+3. AI motion capture: DeepMotion Animate 3D is used during content preparation to transfer the movements shown in the reference videos to the avatar [6].
+
+The processing of Arabic text into SSL output is performed through a constrained NLP pipeline consisting of text normalization, full phrase matching, tokenization or segmentation, word reordering based on simple SSL rules, and lookup-based matching against the dictionary. The system does not generate new signs during application use. It retrieves the stored avatar animations linked to the dictionary entries and, when fingerspelling is needed, plays the stored avatar animations for the individual Arabic letters.
+
+### Controlling the AI-Suggested Response
+
+Banan applies the following controls to make sure the AI-suggested response does not add information the patient has not stated:
+
+1. Restricted prompt: the AI service suggests a context-relevant response, but it must not mention any symptom, medication, allergy, diagnosis or medical history that does not appear in the Deaf user's own messages and must not give medical advice.
+2. Short output: the suggestion is limited to one short sentence, with a low temperature setting to reduce unexpected content.
+3. User control: the suggestion is labeled as an AI suggestion, is never sent automatically, and can be ignored.
+
+These controls will be tested with scenarios designed to provoke incorrect suggestions. The target is that no displayed suggestion contains a symptom or medical fact not stated by the patient.
+
+### The Saudi Sign Language Dictionary
+
+Saudi Sign Language (SSL) is treated in this project as its own language, not a signed version of Arabic. This is based on linguistic research showing that SSL has a grammar of its own, with a basic SVO word order that differs from the typical Arabic sentence order (VSO) [5]. For this reason, the project relies on a dedicated SSL dictionary instead of mapping Arabic words directly onto signs.
+
+SSL grammar is not limited to word order. SSL also uses facial expressions as part of its grammar [5]. Since Banan's avatar does not include facial expressions, the Arabic text of the message is always displayed below the avatar to support the user's understanding.
+
+For this reason, Banan translates each message in three levels. First, common hospital sentences are stored as complete entries in correct SSL order and approved by the SSL expert. Second, short sentences that do not match a stored phrase are converted using simple rules: the signs are arranged in SVO order [5], and each word is reduced to its base form. If the team is unsure how a rule applies to a certain type of sentence, the rule will be reviewed with the SSL expert before the application is completed. Third, fingerspelling is used only for words with no reliable sign.
+
+Table 2 shows examples of how Banan translates hospital messages.
+
+**Table 2: Examples of Translating Hospital Messages into SSL**
+
+| Arabic Sentence | Sign Sequence | Level |
+|---|---|---|
+| خذ نفسًا عميقًا | One stored sign entry | Stored phrase |
+| سيأتي الطبيب الآن | طبيب ← أتى ← الآن | Rules |
+| خذ باراسيتامول | أخذ ← ب ا ر ا س ي ت ا م و ل | Rules and fingerspelling |
+
+Banan’s Saudi Sign Language Dictionary will be created by the team. Each supported Arabic word or phrase will be linked to its corresponding avatar animation. The animations will be created using DeepMotion Animate 3D [6] based on Saudi Sign Language reference videos available through SSHI [16] or from verified recordings of certified interpreters. The reference videos are used to prepare and review the animations, while Banan’s dictionary stores the resulting avatar animations used by the application.
+
+### Avatar Animations
+
+The avatar animations are not created as new signs. DeepMotion Animate 3D [6] is used to convert the reference videos of signs into 3D motion data for the avatar. Blender [17] is then used to correct the hand and finger movements where needed.
+
+### Sign Validation
+
+Signs are taken from the SSHI library [16], where they are performed by certified interpreters, so the correctness of the sign itself comes from a validated source. The main risk is in converting the reference video into an animation. To reduce this risk, the team compares each animation side by side with its reference video using a fixed checklist: hand shape, palm orientation, location relative to the body, direction of movement, and number of repetitions. An animation is added to the dictionary only if it matches its reference video on all five points. Signs that are not available in the SSHI library are accepted only if they appear in at least two reliable sources. After the application is completed, the SSL expert reviews all the signs inside the working application. During application use, the system retrieves and plays the stored avatar animations. If a word or phrase does not have a matching animation in the dictionary, the system displays its Arabic letters sequentially through fingerspelling animations.
+
+To make the transitions between signs smoother during playback, every animation will start and end in the same neutral pose, and each sign will be blended into the next for a short time.
+
+### Handling Messages That Cannot Be Translated Reliably
+
+In all cases, the Arabic text is shown below the avatar.
+
+Fingerspelling alone is not enough for long medical terms. Therefore, Banan prioritizes common hospital terms in the dictionary.
+
+### Protecting Conversation Data
+
+Since conversations may contain sensitive medical information, Banan protects them when using external services:
+
+- Only the text of the current conversation is sent to the AI service. The user's name, email, and account ID are never sent.
+- The Banan server only processes the message text and recorded audio and does not save them. The messages are saved in Cloud Firestore only until the conversation ends, and the recorded audio is not saved at all.
+- Banan will use paid API plans whose terms state that request data is not used to train models.
+- On first use, the user must accept a privacy notice explaining that messages are processed by external services and deleted after the conversation.
+
+If no message is sent for 2 hours, counted from the last message, or from the start of the conversation if no message was sent, the conversation and all its messages are deleted automatically.
+
+### Limitations
+
+The application is intended to support common and routine interactions in hospitals. It is not intended to replace professional sign-language interpreters, particularly for complex, emergency, or highly sensitive medical communication.
+
+In addition, Banan does not perform full grammatical translation from Arabic to SSL. Messages that match stored phrases are shown in correct SSL order, while other messages are reordered using a small set of simple rules. Furthermore, the avatar shows hand and body movements only, without the facial expressions that SSL uses, which may not always feel natural to SSL users.
+
+Finally, the Arabic text analysis may contain errors, as CAMeL Tools may not find the base form of some words, such as medication names, or may choose the wrong meaning of a word, which can lead to fingerspelling or an incorrect sign.
